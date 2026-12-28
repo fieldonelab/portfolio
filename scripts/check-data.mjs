@@ -1,0 +1,13 @@
+// works.json 필수 항목·그림 파일 존재를 확인한다. 실패하면 종료 코드 1.
+import fs from "node:fs";
+const works = JSON.parse(fs.readFileSync("src/_data/works.json", "utf8"));
+const need = ["slug", "title", "field", "summary", "tech", "repo", "image", "imageAlt", "license"];
+let bad = 0;
+for (const w of works) {
+  for (const k of need) if (!w[k] || (Array.isArray(w[k]) && !w[k].length)) { console.error(`${w.slug}: ${k} 없음`); bad++; }
+  for (const f of [w.image, ...(w.figures || []).map((x) => x.src)])
+    if (!fs.existsSync(`src/assets/img/${f}`)) { console.error(`${w.slug}: 그림 파일 없음 ${f}`); bad++; }
+  if (!/^https:\/\/github\.com\/fieldonelab\//.test(w.repo)) { console.error(`${w.slug}: repo 는 fieldonelab 조직 주소여야 함`); bad++; }
+}
+console.log(`성과물 ${works.length}건 확인, 문제 ${bad}건`);
+process.exit(bad ? 1 : 0);

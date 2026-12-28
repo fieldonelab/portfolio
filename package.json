@@ -1,0 +1,16 @@
+{
+  "name": "fieldonelab-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "필드원랩 업무 성과물 포트폴리오 (Eleventy 정적 사이트)",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve",
+    "check": "node scripts/check-data.mjs"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.0.0"
+  },
+  "license": "MIT"
+}

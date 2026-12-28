@@ -1,0 +1,36 @@
+---
+layout: base.njk
+---
+<section class="hero">
+  <div class="wrap">
+    <p class="label mono">PORTFOLIO · {{ works | length }} WORKS</p>
+    <h1>직접 만들어 공개한 업무 성과물</h1>
+    <p class="lead">필드원랩이 GitHub에서 개발·공개하는 결과물을 모았습니다. 고객 자료가 아니라 공개 자료와 직접 만든 형상·화면으로 만든 <strong>견본</strong>이며, 각 카드에 한계와 라이선스를 함께 적었습니다.</p>
+  </div>
+</section>
+<section class="wrap" id="works" aria-labelledby="works-h">
+  <h2 id="works-h" class="sec">성과물 <span class="mono count">{{ works | length }}</span></h2>
+  <ul class="cards">
+  {%- for w in works %}
+    <li class="card">
+      <a class="card__img" href="{{ ('/works/' + w.slug + '/') | url }}" tabindex="-1" aria-hidden="true">
+        <img src="{{ ('/assets/img/' + w.image) | url }}" alt="" loading="{% if loop.first %}eager{% else %}lazy{% endif %}" width="800" height="450">
+      </a>
+      <div class="card__body">
+        <p class="meta"><span class="tag">{{ w.field }}</span><span class="mono">{{ w.kind }}</span></p>
+        <h3><a href="{{ ('/works/' + w.slug + '/') | url }}">{{ w.title }}</a></h3>
+        <p class="card__sum">{{ w.summary }}</p>
+        <dl class="metrics">
+        {%- for m in w.metrics %}<div><dt>{{ m[0] }}</dt><dd class="mono">{{ m[1] }}</dd></div>{% endfor -%}
+        </dl>
+        <ul class="tech" aria-label="기술">{% for t in w.tech %}<li class="mono">{{ t }}</li>{% endfor %}</ul>
+        <p class="card__foot"><span class="lic">{{ w.license }}</span> <a href="{{ w.repo }}">저장소 ↗</a></p>
+      </div>
+    </li>
+  {%- endfor %}
+  </ul>
+</section>
+<section class="wrap next" aria-labelledby="next-h">
+  <h2 id="next-h" class="sec">이런 일을 맡습니다</h2>
+  <p class="lead">위와 같은 결과물이 필요하면 범위를 보고 바로 견적을 드립니다. <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+</section>

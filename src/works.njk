@@ -1,0 +1,33 @@
+---
+layout: base.njk
+pagination:
+  data: works
+  size: 1
+  alias: w
+permalink: "works/{{ w.slug }}/index.html"
+eleventyComputed:
+  pageTitle: "{{ w.title }}"
+  pageDesc: "{{ w.summary }}"
+---
+<article class="wrap detail">
+  <p class="crumb"><a href="{{ '/' | url }}#works">← 성과물 목록</a></p>
+  <p class="meta"><span class="tag">{{ w.field }}</span><span class="mono">{{ w.kind }}</span><span class="tag tag--st">{{ w.status }}</span></p>
+  <h1>{{ w.title }}</h1>
+  <p class="lead">{{ w.summary }}</p>
+  <dl class="metrics metrics--lg">
+  {%- for m in w.metrics %}<div><dt>{{ m[0] }}</dt><dd class="mono">{{ m[1] }}</dd></div>{% endfor -%}
+  </dl>
+  <div class="figs">
+  {%- for f in w.figures %}
+    <figure><img src="{{ ('/assets/img/' + f.src) | url }}" alt="{{ f.alt }}" loading="lazy"><figcaption><span class="mono">FIG. {{ loop.index }}</span> {{ f.caption }}</figcaption></figure>
+  {%- endfor %}
+  </div>
+  <p class="credit">{{ w.imageCredit }}</p>
+  <h2 class="sec">한계</h2>
+  <p class="limits">{{ w.limits }}</p>
+  <h2 class="sec">기술</h2>
+  <ul class="tech">{% for t in w.tech %}<li class="mono">{{ t }}</li>{% endfor %}</ul>
+  <h2 class="sec">라이선스와 저장소</h2>
+  <p>{{ w.license }}</p>
+  <p><a class="btn" href="{{ w.repo }}">{{ w.repoName }} 에서 보기 ↗</a></p>
+</article>

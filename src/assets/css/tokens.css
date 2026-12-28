@@ -1,0 +1,226 @@
+/* ==========================================================================
+   필드원랩 디자인 토큰 v2 「계측기」 — 홈페이지(site/)와 장부(app/static/)가 함께 쓰는 단 하나의 원본
+   --------------------------------------------------------------------------
+   원본은 design/tokens.css 하나뿐이다. 고친 뒤 `python scripts/sync_design_tokens.py` 로
+   site/css/tokens.css, app/static/css/tokens.css 에 똑같이 복사한다(시험이 같은지 확인한다).
+   규칙 설명: docs/디자인_규칙.md · 고른 까닭: docs/디자인_벤치마킹.md
+
+   - 이 파일에는 변수(--fol-*)와 글꼴 선언만 둔다. 화면 모양(버튼·표 등)은 각 쪽 CSS 가
+     이 변수로만 만든다. 색·간격을 숫자로 직접 적지 않는다.
+   - 바탕은 무채색(종이·먹), 구조는 1px 선, 남색은 주 버튼·링크, 호박색은 신호 하나에만 쓴다.
+   - 크기는 rem 이다. 홈페이지·장부 모두 루트 16px(장부의 「글자 더 크게」는 루트를 키운다).
+   - 밝은/어두운 화면: 기본은 OS 설정을 따른다. <html data-theme="light|dark"> 로 강제할 수 있다.
+   - 글꼴(둘 다 SIL Open Font License 1.1, 라이선스 글은 fonts/ 폴더에 함께 둔다):
+     · Fieldone Sans = Pretendard Variable 을 KS X 1001 한글 2,350자 + 영문·숫자·기호, 굵기 400–700 으로 줄인 파일(약 420KB).
+     · Fieldone Mono = JetBrains Mono Variable 을 영문·숫자·기호로 줄인 파일(숫자·번호표용).
+     줄인 파일은 「고친 판」이라 OFL 의 이름 보호 조항에 따라 원래 이름을 쓰지 않고 새 이름을 붙였다.
+   ========================================================================== */
+
+@font-face { font-family: "Fieldone Sans"; font-weight: 400 700; font-style: normal; font-display: swap;
+  src: url("../fonts/FieldoneSans-Variable.subset.woff2") format("woff2"); }
+@font-face { font-family: "Fieldone Mono"; font-weight: 100 800; font-style: normal; font-display: swap;
+  src: url("../fonts/FieldoneMono-Variable.subset.woff2") format("woff2"); }
+
+:root {
+  color-scheme: light dark;
+
+  /* ---- 1. 브랜드 원색(CI 확정 2026-12-19). 화면에서는 아래 '쓰임 색'을 쓴다 ---- */
+  --fol-navy: #13314D;      /* Field Navy  — 주 버튼·링크 */
+  --fol-amber: #E8A317;     /* Signal Amber — 신호 하나(점·선·초점). 흰 바탕 글자색으로 쓰지 않는다(대비 2.1:1) */
+  --fol-graphite: #3A3F45;  /* Graphite */
+  --fol-mist: #EEF1F4;      /* Mist */
+  --fol-amber-hover: #F2B53A;
+  --fol-ink: #070B10;       /* 먹 — 홈페이지 어두운 면 */
+
+  /* ---- 2. 쓰임 색 — 밝은 화면 (대비는 시험 tests/test_design_tokens.py 가 확인) ---- */
+  --fol-color-bg: #F8F8F6;            /* 쪽 바탕(종이) */
+  --fol-color-surface: #FFFFFF;       /* 카드·표·입력칸 바탕 */
+  --fol-color-surface-2: #F1F1EE;     /* 한 단 들어간 바탕 */
+  --fol-color-surface-3: #E9E9E5;     /* 눌린 것·막대 바탕 */
+  --fol-color-text: #0E1116;          /* 본문 */
+  --fol-color-text-muted: #555C66;    /* 보조 글 */
+  --fol-color-text-subtle: #6A717B;   /* 번호표·단위(4.5:1 이상) */
+  --fol-color-border: #E3E3DE;        /* 나눔선(장식용) */
+  --fol-color-border-strong: #868C95; /* 입력칸 테두리·조작 요소 경계(비텍스트 3:1 이상) */
+  --fol-color-primary: #13314D;       /* 주 버튼·강조 */
+  --fol-color-primary-hover: #1C4266;
+  --fol-color-on-primary: #FFFFFF;
+  --fol-color-link: #1D4F7E;
+  --fol-color-accent: #E8A317;        /* 신호: 점·선·고른 표시 */
+  --fol-color-accent-text: #8A5800;   /* 호박색 계열 글자가 꼭 필요할 때 */
+  --fol-color-on-accent: #13314D;
+  --fol-color-focus: #13314D;         /* 초점 선 */
+  --fol-color-focus-ring: rgba(232, 163, 23, .55); /* 초점 바깥 띠 */
+  --fol-color-danger: #B3261E;        --fol-color-danger-bg: #FCEDEB;
+  --fol-color-success: #1E6B48;       --fol-color-success-bg: #E7F3EC;
+  --fol-color-warning: #7A4E00;       --fol-color-warning-bg: #FBF1D8;
+  --fol-color-info: #1D4F7E;          --fol-color-info-bg: #E8EFF6;
+  --fol-color-selected-bg: #ECEDEA;   /* 고른 메뉴·줄 */
+  /* 먹색 면(홈페이지 첫 화면·바닥, 로그인 왼쪽). 밝은 화면에서도 어둡게 남는다 */
+  --fol-color-brand-surface: #0A1118;
+  --fol-color-brand-surface-2: #070B10;
+  --fol-color-on-brand: #FFFFFF;
+  --fol-color-on-brand-muted: #A9B4C0;
+  --fol-color-on-brand-line: rgba(255, 255, 255, .14);
+
+  /* ---- 3. 글꼴 ---- */
+  --fol-font-sans: "Fieldone Sans", "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  --fol-font-mono: "Fieldone Mono", ui-monospace, "SF Mono", "Menlo", "Consolas", monospace;  /* 숫자·번호표·규격 */
+  --fol-weight-regular: 400;
+  --fol-weight-medium: 500;
+  --fol-weight-semibold: 600;
+  --fol-weight-bold: 700;
+  /* 글자 크기(px): 12 · 13 · 14 · 16 · 18 · 22 · 28 · 36 · 48. 한글이 들어가는 글자는 13px 아래로 쓰지 않는다 */
+  --fol-text-2xs: .75rem;      /* 12px: 영문·숫자 번호표(FIG. A1 등)에만 */
+  --fol-text-xs: .8125rem;     /* 13px: 가장 작은 한글 글자(이름표·단위·꼬리표) */
+  --fol-text-13: .8125rem;
+  --fol-text-sm: .875rem;
+  --fol-text-md: 1rem;
+  --fol-text-lg: 1.125rem;
+  --fol-text-xl: 1.375rem;
+  --fol-text-2xl: 1.75rem;
+  --fol-text-3xl: 2.25rem;
+  --fol-text-4xl: 3rem;
+  --fol-text-display: clamp(2.5rem, 1.1rem + 5.4vw, 5.25rem); /* 홈페이지 첫 화면 제목만 */
+  --fol-leading-tight: 1.12;  /* 큰 제목 */
+  --fol-leading-snug: 1.35;
+  --fol-leading-body: 1.65;   /* 한글 본문 */
+  --fol-tracking-display: -.04em; /* 첫 화면 제목 */
+  --fol-tracking-tight: -.025em;  /* 한글 큰 제목 */
+  --fol-tracking-label: .06em;    /* 영문 번호표 */
+  --fol-measure: 36em;            /* 본문 한 줄 최대 길이 */
+
+  /* ---- 4. 간격(4px 격자): 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 128 ---- */
+  --fol-space-1: .25rem;
+  --fol-space-2: .5rem;
+  --fol-space-3: .75rem;
+  --fol-space-4: 1rem;
+  --fol-space-5: 1.5rem;
+  --fol-space-6: 2rem;
+  --fol-space-7: 3rem;
+  --fol-space-8: 4rem;
+  --fol-space-9: 6rem;
+  --fol-space-10: 8rem;
+
+  /* ---- 5. 모서리·선·그림자 — 경계는 선으로, 그림자는 떠 있는 것에만 ---- */
+  --fol-radius-s: 4px;     /* 꼬리표·작은 칸 */
+  --fol-radius-m: 6px;     /* 버튼·입력칸 */
+  --fol-radius-l: 10px;    /* 카드·그림 */
+  --fol-radius-xl: 16px;   /* 큰 그림 판 */
+  --fol-radius-full: 999px;
+  --fol-border-width: 1px;
+  --fol-border-width-strong: 1.5px;
+  --fol-shadow-1: 0 1px 2px rgba(14, 17, 22, .05);
+  --fol-shadow-2: 0 1px 2px rgba(14, 17, 22, .05), 0 12px 32px -12px rgba(14, 17, 22, .16);
+  --fol-shadow-3: 0 2px 4px rgba(14, 17, 22, .06), 0 24px 64px -20px rgba(14, 17, 22, .3);
+
+  /* ---- 6. 조작 요소 — 버튼·입력칸·표 ---- */
+  --fol-control-height: 2.5rem;      /* 40px */
+  --fol-control-height-sm: 2rem;     /* 32px: PC 표 안 */
+  --fol-control-height-lg: 2.75rem;  /* 44px: 손가락 최소, 폰·홈페이지 */
+  --fol-control-padding-x: .875rem;
+  --fol-control-radius: var(--fol-radius-m);
+  --fol-focus-width: 2px;
+  --fol-focus-offset: 2px;
+  --fol-focus-ring-width: 4px;
+  --fol-table-row-hover: #F6F6F3;
+  --fol-table-cell-py: .625rem;
+  --fol-table-cell-px: .75rem;
+
+  /* ---- 7. 아이콘 — 24 격자 선 아이콘, 선 굵기 1.5, 끝 둥글게, 색은 currentColor ---- */
+  --fol-icon-size: 1.125rem;
+  --fol-icon-size-lg: 1.5rem;
+  --fol-icon-stroke: 1.5;
+
+  /* ---- 8. 움직임 ---- */
+  --fol-duration-fast: 120ms;
+  --fol-duration-base: 220ms;
+  --fol-duration-slow: 600ms;
+  --fol-ease: cubic-bezier(.2, 0, 0, 1);
+
+  /* ---- 9. 틀 ---- */
+  --fol-container: 76rem;      /* 홈페이지 본문 폭 1216px */
+  --fol-container-narrow: 46rem;
+  --fol-gutter: clamp(1.25rem, .4rem + 3vw, 3rem);
+  --fol-z-header: 20;
+  --fol-z-overlay: 40;
+}
+
+/* ---- 어두운 화면: OS 설정을 따르되, data-theme="light" 로 끈 쪽은 그대로 ---- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fol-color-bg: #0A0D11;
+    --fol-color-surface: #101419;
+    --fol-color-surface-2: #161B21;
+    --fol-color-surface-3: #1D232B;
+    --fol-color-text: #ECEEF0;
+    --fol-color-text-muted: #9AA2AC;
+    --fol-color-text-subtle: #7F8894;
+    --fol-color-border: #222932;
+    --fol-color-border-strong: #6B7683;
+    --fol-color-primary: #EEF1F4;
+    --fol-color-primary-hover: #FFFFFF;
+    --fol-color-on-primary: #0A0D11;
+    --fol-color-link: #9CC8F2;
+    --fol-color-accent: #F0B43C;
+    --fol-color-accent-text: #F3C26A;
+    --fol-color-on-accent: #13314D;
+    --fol-color-focus: #F0B43C;
+    --fol-color-focus-ring: rgba(240, 180, 60, .32);
+    --fol-color-danger: #FF8A80;        --fol-color-danger-bg: #2E1614;
+    --fol-color-success: #7FD1A8;       --fol-color-success-bg: #10271C;
+    --fol-color-warning: #F3C969;       --fol-color-warning-bg: #2B2410;
+    --fol-color-info: #9CC8F2;          --fol-color-info-bg: #13222F;
+    --fol-color-selected-bg: #1B232C;
+    --fol-color-brand-surface: #070B10;
+    --fol-color-brand-surface-2: #04070A;
+    --fol-color-on-brand: #FFFFFF;
+    --fol-color-on-brand-muted: #A9B4C0;
+    --fol-color-on-brand-line: rgba(255, 255, 255, .12);
+    --fol-shadow-1: 0 1px 2px rgba(0, 0, 0, .5);
+    --fol-shadow-2: 0 1px 2px rgba(0, 0, 0, .5), 0 12px 32px -12px rgba(0, 0, 0, .7);
+    --fol-shadow-3: 0 2px 4px rgba(0, 0, 0, .5), 0 24px 64px -20px rgba(0, 0, 0, .8);
+    --fol-table-row-hover: #141A20;
+  }
+}
+/* 위 블록과 값이 같아야 한다(시험이 확인). 사용자가 「어둡게」를 고른 경우 */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --fol-color-bg: #0A0D11;
+  --fol-color-surface: #101419;
+  --fol-color-surface-2: #161B21;
+  --fol-color-surface-3: #1D232B;
+  --fol-color-text: #ECEEF0;
+  --fol-color-text-muted: #9AA2AC;
+  --fol-color-text-subtle: #7F8894;
+  --fol-color-border: #222932;
+  --fol-color-border-strong: #6B7683;
+  --fol-color-primary: #EEF1F4;
+  --fol-color-primary-hover: #FFFFFF;
+  --fol-color-on-primary: #0A0D11;
+  --fol-color-link: #9CC8F2;
+  --fol-color-accent: #F0B43C;
+  --fol-color-accent-text: #F3C26A;
+  --fol-color-on-accent: #13314D;
+  --fol-color-focus: #F0B43C;
+  --fol-color-focus-ring: rgba(240, 180, 60, .32);
+  --fol-color-danger: #FF8A80;        --fol-color-danger-bg: #2E1614;
+  --fol-color-success: #7FD1A8;       --fol-color-success-bg: #10271C;
+  --fol-color-warning: #F3C969;       --fol-color-warning-bg: #2B2410;
+  --fol-color-info: #9CC8F2;          --fol-color-info-bg: #13222F;
+  --fol-color-selected-bg: #1B232C;
+  --fol-color-brand-surface: #070B10;
+  --fol-color-brand-surface-2: #04070A;
+  --fol-color-on-brand: #FFFFFF;
+  --fol-color-on-brand-muted: #A9B4C0;
+  --fol-color-on-brand-line: rgba(255, 255, 255, .12);
+  --fol-shadow-1: 0 1px 2px rgba(0, 0, 0, .5);
+  --fol-shadow-2: 0 1px 2px rgba(0, 0, 0, .5), 0 12px 32px -12px rgba(0, 0, 0, .7);
+  --fol-shadow-3: 0 2px 4px rgba(0, 0, 0, .5), 0 24px 64px -20px rgba(0, 0, 0, .8);
+  --fol-table-row-hover: #141A20;
+}
+:root[data-theme="light"] { color-scheme: light; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --fol-duration-fast: 0ms; --fol-duration-base: 0ms; --fol-duration-slow: 0ms; }
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if pageTitle %}{{ pageTitle }} — {{ site.name }}{% else %}{{ site.title }}{% endif %}</title>
+  <meta name="description" content="{{ pageDesc or site.description }}">
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{% if pageTitle %}{{ pageTitle }} — {{ site.name }}{% else %}{{ site.title }}{% endif %}">
+  <meta property="og:description" content="{{ pageDesc or site.description }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/tokens.css' | url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | url }}">
+  <link rel="preload" href="{{ '/assets/fonts/FieldoneSans-Variable.subset.woff2' | url }}" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="{{ '/' | url }}"><span class="brand__dot" aria-hidden="true"></span>{{ site.name }} <span class="mono brand__en">{{ site.nameEn }}</span></a>
+    <nav aria-label="주 메뉴">
+      <a href="{{ '/' | url }}#works">성과물</a>
+      <a href="{{ site.home }}">홈페이지</a>
+      <a href="{{ site.org }}">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+{{ content | safe }}
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot__lead">필드원랩은 용역 전문 회사이며 협력 네트워크와 함께 일합니다. {{ site.services | join(" · ") }}을(를) 합리적인 가격에 비대면으로 진행합니다.</p>
+    <p class="mono">{{ site.email }} · <a href="{{ site.home }}">fieldonelab.com</a></p>
+    <p class="foot__small">글꼴: Pretendard·JetBrains Mono(SIL OFL 1.1) 줄인 판 · 사이트 생성: Eleventy(MIT) · <a href="{{ '/notices/' | url }}">고지</a></p>
+  </div>
+</footer>
+</body>
+</html>
