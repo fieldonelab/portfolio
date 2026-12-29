@@ -20,7 +20,7 @@ eleventyComputed:
   </dl>
   <div class="figs">
   {%- for f in w.figures %}
-    <figure><img src="{{ ('/assets/img/' + f.src) | url }}" alt="{{ f.alt }}" loading="lazy"><figcaption><span class="mono">FIG. {{ loop.index }}</span> {{ f.caption }}</figcaption></figure>
+    <figure><picture><source srcset="{{ ('/assets/img/' + (f.src | replace('.png','') | replace('.jpg','')) + '.webp') | url }}" type="image/webp"><img src="{{ ('/assets/img/' + f.src) | url }}" alt="{{ f.alt }}" width="{{ f.width }}" height="{{ f.height }}" {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async"></picture><figcaption><span class="mono">FIG. {{ loop.index }}</span> {{ f.caption }}</figcaption></figure>
   {%- endfor %}
   </div>
   <p class="credit">{{ w.imageCredit }}</p>
@@ -36,11 +36,19 @@ eleventyComputed:
   <h2 class="sec">결과</h2>
   <ul class="prose bullets">{% for t in w.results %}<li>{{ t }}</li>{% endfor %}</ul>
   {%- endif %}
-  {%- if w.repro and w.repro.length %}
-  <h2 class="sec">재현 명령</h2>
-  <pre class="repro mono"><code>{% for c in w.repro %}{{ c }}
-{% endfor %}</code></pre>
-  {%- endif %}
+  <section class="repro-block" aria-labelledby="repro-h">
+    <h2 class="sec" id="repro-h">재현 방법</h2>
+    {%- if w.repro and w.repro.length %}
+    <dl class="repro-dl">
+      <dt>필요한 것</dt><dd>{{ w.reproNeeds }}</dd>
+      <dt>따라 하기</dt>
+      <dd><ol class="repro-steps mono">{% for c in w.repro %}<li><code>{{ c }}</code></li>{% endfor %}</ol></dd>
+      <dt>이렇게 나오면 됩니다</dt><dd>{{ w.reproExpect }}</dd>
+    </dl>
+    {%- else %}
+    <p class="prose">{{ w.reproNote }}</p>
+    {%- endif %}
+  </section>
   <h2 class="sec">한계</h2>
   <p class="limits">{{ w.limits }}</p>
   <h2 class="sec">기술</h2>
