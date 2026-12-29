@@ -22,12 +22,14 @@
       {
         "src": "ahmed_streamlines.png",
         "alt": "Ahmed body 주변 유선",
-        "caption": "주변 유선"
+        "caption": "주변 유선",
+        "source": "ahmed-body/results/ahmed_streamlines.png"
       },
       {
         "src": "ahmed_surface_pressure.png",
         "alt": "Ahmed body 표면 압력 분포",
-        "caption": "표면 압력"
+        "caption": "표면 압력",
+        "source": "ahmed-body/results/ahmed_surface_pressure.png"
       }
     ],
     "status": "공개",
@@ -85,12 +87,14 @@
       {
         "src": "bracket_vonmises.png",
         "alt": "L형 브래킷 폰미제스 응력",
-        "caption": "폰미제스 응력"
+        "caption": "폰미제스 응력",
+        "source": "l-bracket/results/bracket_vonmises.png"
       },
       {
         "src": "bracket_displacement.png",
         "alt": "L형 브래킷 변위",
-        "caption": "변위"
+        "caption": "변위",
+        "source": "l-bracket/results/bracket_displacement.png"
       }
     ],
     "status": "공개",
@@ -148,12 +152,14 @@
       {
         "src": "ledger-today.jpg",
         "alt": "오늘 할 일 화면",
-        "caption": "오늘 할 일(PC)"
+        "caption": "오늘 할 일(PC)",
+        "source": "screens/today.jpg"
       },
       {
         "src": "ledger-today-phone.jpg",
         "alt": "휴대폰 폭의 오늘 할 일 화면",
-        "caption": "휴대폰 폭"
+        "caption": "휴대폰 폭",
+        "source": "screens/today-phone.jpg"
       }
     ],
     "status": "소개",
@@ -209,17 +215,20 @@
       {
         "src": "qc-step-response.png",
         "alt": "계단 노면 응답(감쇠 3가지)",
-        "caption": "계단 응답 — 감쇠에 따른 차이"
+        "caption": "계단 응답 — 감쇠에 따른 차이",
+        "source": "figures/02_step_response.png"
       },
       {
         "src": "qc-frequency-response.png",
         "alt": "노면에서 차체·바퀴로의 주파수 응답",
-        "caption": "주파수 응답"
+        "caption": "주파수 응답",
+        "source": "figures/01_frequency_response.png"
       },
       {
         "src": "qc-parameter-sweep.png",
         "alt": "감쇠 스윕과 스프링·감쇠 지도",
-        "caption": "감쇠 스윕: 승차감과 접지의 절충"
+        "caption": "감쇠 스윕: 승차감과 접지의 절충",
+        "source": "figures/05_parameter_sweep.png"
       }
     ],
     "status": "공개",
@@ -313,7 +322,10 @@
       "pytest -q",
       "python examples/demo_fake_model.py   # Ollama 없이 전체 흐름"
     ],
-    "updated": "2026-12-29"
+    "updated": "2026-12-29",
+    "readmeSkip": [
+      "찾는 종류"
+    ]
   },
   {
     "slug": "kr-smallbiz-utils",
@@ -398,17 +410,20 @@
       {
         "src": "apost-cd-history.png",
         "alt": "Ahmed body Cd 이력과 평균 창",
-        "caption": "힘 계수 이력과 평균 창"
+        "caption": "힘 계수 이력과 평균 창",
+        "source": "figures/Cd_history.png"
       },
       {
         "src": "apost-stress-overview.png",
         "alt": "외팔보 폰미제스 응력 분포와 누적분포",
-        "caption": "응력 분포(투영)와 누적분포"
+        "caption": "응력 분포(투영)와 누적분포",
+        "source": "figures/stress_overview.png"
       },
       {
         "src": "apost-safety-factor.png",
         "alt": "구역별 안전율 막대 그래프",
-        "caption": "구역별 안전율(허용응력은 예시 가정)"
+        "caption": "구역별 안전율(허용응력은 예시 가정)",
+        "source": "figures/safety_factor.png"
       }
     ],
     "status": "공개",
@@ -442,7 +457,10 @@
       "pytest -q",
       "sh examples/run_examples.sh   # 시험 자료로 전체 흐름"
     ],
-    "updated": "2026-12-29"
+    "updated": "2026-12-29",
+    "readmeSkip": [
+      "외팔보 응력 오차"
+    ]
   },
   {
     "slug": "pid-kalman-control-examples",
@@ -469,17 +487,20 @@
       {
         "src": "ctrl-tuning-comparison.png",
         "alt": "튜닝 규칙별 출력과 제어 신호",
-        "caption": "튜닝 규칙 비교"
+        "caption": "튜닝 규칙 비교",
+        "source": "figures/02_tuning_comparison.png"
       },
       {
         "src": "ctrl-anti-windup.png",
         "alt": "출력 한계에서 와인드업 방지 유무 비교",
-        "caption": "와인드업 방지"
+        "caption": "와인드업 방지",
+        "source": "figures/03_anti_windup.png"
       },
       {
         "src": "ctrl-kalman-q-sweep.png",
         "alt": "공정 잡음 가정에 따른 추정 오차와 NIS",
-        "caption": "칼만 필터 잡음 가정 훑기"
+        "caption": "칼만 필터 잡음 가정 훑기",
+        "source": "figures/06_kalman_q_sweep.png"
       }
     ],
     "status": "공개",
@@ -539,12 +560,14 @@
       {
         "src": "csvtidy-issues-found.png",
         "alt": "찾은 문제 종류별 건수",
-        "caption": "점검 결과"
+        "caption": "점검 결과",
+        "source": "figures/01_issues_found.png"
       },
       {
         "src": "csvtidy-monthly.png",
         "alt": "월별·거래처별 합계 막대 그래프",
-        "caption": "월별 합계"
+        "caption": "월별 합계",
+        "source": "figures/02_monthly_by_partner.png"
       }
     ],
     "status": "공개",
@@ -578,7 +601,10 @@
       "pytest -q",
       "csvtidy tidy examples/invoices_dirty.csv -o clean.csv --issues issues.md"
     ],
-    "updated": "2026-12-29"
+    "updated": "2026-12-29",
+    "readmeSkip": [
+      "의존 라이브러리"
+    ]
   },
   {
     "slug": "fem-verification-notes",
@@ -606,17 +632,20 @@
       {
         "src": "fem-beam-convergence.png",
         "alt": "요소 종류별 외팔보 처짐·응력 오차",
-        "caption": "외팔보: 요소 종류·격자별 오차"
+        "caption": "외팔보: 요소 종류·격자별 오차",
+        "source": "figures/01_beam_convergence.png"
       },
       {
         "src": "fem-plate-field.png",
         "alt": "구멍 뚫린 판 구멍 둘레 응력 분포",
-        "caption": "구멍 둘레 응력"
+        "caption": "구멍 둘레 응력",
+        "source": "figures/04_plate_field.png"
       },
       {
         "src": "fem-plate-peak.png",
         "alt": "격자별 구멍 가장자리 최대 응력과 기준값",
-        "caption": "최대 응력 대 기준값"
+        "caption": "최대 응력 대 기준값",
+        "source": "figures/02_plate_peak.png"
       }
     ],
     "status": "공개",
@@ -650,7 +679,10 @@
       "pytest -q                  # ccx 가 있으면 일부를 실제로 다시 풂",
       "python scripts/run_all.py  # 해석 전부 + 결과 json + 그림"
     ],
-    "updated": "2026-12-29"
+    "updated": "2026-12-29",
+    "readmeSkip": [
+      "시험"
+    ]
   },
   {
     "slug": "sensor-anomaly-examples",
@@ -677,17 +709,20 @@
       {
         "src": "sensanom-auroc.png",
         "alt": "부품별 이상 탐지 AUROC",
-        "caption": "부품·검출기별 AUROC"
+        "caption": "부품·검출기별 AUROC",
+        "source": "figures/01_auroc_by_component.png"
       },
       {
         "src": "sensanom-detection.png",
         "alt": "열화 단계별 검출률",
-        "caption": "열화 단계별 검출률"
+        "caption": "열화 단계별 검출률",
+        "source": "figures/02_detection_by_severity.png"
       },
       {
         "src": "sensanom-cycle-curves.png",
         "alt": "냉각기·밸브 상태별 사이클 센서 곡선",
-        "caption": "냉각기·밸브 상태별 센서 곡선"
+        "caption": "냉각기·밸브 상태별 센서 곡선",
+        "source": "figures/04_cycle_curves.png"
       }
     ],
     "status": "공개",
