@@ -12,6 +12,10 @@
   <meta property="og:title" content="{% if pageTitle %}{{ pageTitle }} — {{ site.name }}{% else %}{{ site.title }}{% endif %}">
   <meta property="og:description" content="{{ pageDesc or site.description }}">
   <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+{%- if pageImage %}
+  <meta property="og:image" content="{{ site.url }}{{ ('/assets/img/' + pageImage) | url }}">
+  <meta name="twitter:card" content="summary_large_image">
+{%- endif %}
   <link rel="stylesheet" href="{{ '/assets/css/tokens.css' | url }}">
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | url }}">
   <link rel="preload" href="{{ '/assets/fonts/FieldoneSans-Variable.subset.woff2' | url }}" as="font" type="font/woff2" crossorigin>
