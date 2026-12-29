@@ -44,6 +44,21 @@
         "실험값 대비",
         "+7 %"
       ]
+    ],
+    "problem": "공개 벤치마크 형상의 외부 유동을 오픈소스만으로 계산해 공개 실험값과 얼마나 맞는지, 그리고 틀린 첫 결과의 원인이 무엇이었는지를 숨기지 않고 보여 주는 예시입니다.",
+    "method": [
+      "형상은 공개 치수(Ahmed 등, SAE 840300; ERCOFTAC AC1-05)로 gmsh 에서 직접 만들었고, 대칭면에서 반쪽만 계산했습니다.",
+      "정상 상태 RANS(realizable k-ε), 입구 40 m/s(Re 2.78×10⁶), 벽 근처 5층 격자.",
+      "격자를 54만 → 142만 → 187만 셀로 세 단계 키워 Cd 가 어떻게 변하는지 비교했습니다."
+    ],
+    "results": [
+      "Cd = 0.324 → 0.311 → 0.306, 공개 실험값 0.285 와 +14 % → +9 % → +7 %.",
+      "1차 결과(Cd 0.45)가 틀린 원인은 아래 앞 모서리를 둥글리지 않은 형상 오류와 벽 처리(층 격자 없음)였고, 변경 이력 표로 하나씩 분리했습니다."
+    ],
+    "repro": [
+      "git clone https://github.com/fieldonelab/simulation-cases",
+      "cd simulation-cases/ahmed-body",
+      "./run.sh   # Docker 필요: 격자 → OpenFOAM → 그림"
     ]
   },
   {
@@ -91,6 +106,21 @@
         "해석기 비교",
         "안 함"
       ]
+    ],
+    "problem": "작은 구조물의 정적 응력 해석을 형상 생성부터 그림까지 스크립트 하나로 되풀이할 수 있게 만든 예시입니다.",
+    "method": [
+      "gmsh 로 L형 브래킷 형상과 2차 사면체 격자를 만들고 CalculiX 입력 파일을 스크립트가 씁니다.",
+      "바닥 볼트구멍 안쪽 면을 완전 고정하고, 세운 판 구멍에 합계 1,000 N 을 건 선형 정적 해석(강 가정, E 210 GPa).",
+      "PyVista 로 폰미제스 응력과 변위 그림을 그립니다."
+    ],
+    "results": [
+      "최대 변위 0.344 mm(세운 판 윗변), 변위·폰미제스 응력 그림. 격자는 2차 사면체 8,500개.",
+      "최대 응력 약 151 MPa 는 완전 고정한 구멍 둘레의 응력 집중이라 과장된 값입니다. 격자 수렴 시험은 하지 않았습니다."
+    ],
+    "repro": [
+      "git clone https://github.com/fieldonelab/simulation-cases",
+      "cd simulation-cases/l-bracket",
+      "./run.sh   # Docker 필요: 형상·격자 → CalculiX → results/*.png"
     ]
   },
   {
@@ -138,7 +168,18 @@
         "화면 폭",
         "PC·휴대폰"
       ]
-    ]
+    ],
+    "problem": "작은 사업장이 카드·은행 내역과 증빙을 한 곳에서 정리하고 세무 준비까지 이어 가는 웹 앱을, SW 개발 용역의 견본으로 보여 줍니다.",
+    "method": [
+      "내역 파일은 가져오기 전에 미리 보여 주고, 판단이 필요한 거래는 한 건씩 사람이 정합니다.",
+      "자료는 설치한 PC 안에 두고, 밖으로 나가는 것은 사람이 확인하고 누른 것만 보냅니다.",
+      "화면은 하나의 디자인 체계(색·글꼴·간격)로 관리하고 기능마다 자동 시험을 둡니다."
+    ],
+    "results": [
+      "오늘 할 일·확인하기·장부·거래처/견적/청구·파일 올리기 화면과 휴대폰 폭 화면(모두 시험용 자료로 촬영).",
+      "이 저장소에는 소개만 있고 소스 코드는 공개하지 않습니다."
+    ],
+    "repro": []
   },
   {
     "slug": "quarter-car-vehicle-dynamics",
@@ -192,6 +233,23 @@
         "해석해 시험",
         "12건"
       ]
+    ],
+    "problem": "차량의 승차감과 타이어 접지를 한 모델로 보면 서스펜션 감쇠를 어디에 맞춰도 한쪽이 나빠지는 절충이 있는지 확인하는 예제입니다.",
+    "method": [
+      "교과서의 2자유도 1/4 차량 모델(차체·바퀴 질량, 스프링·댐퍼·타이어 강성)을 numpy·scipy 로 구현했습니다.",
+      "계단·정현·ISO 8608 합성 노면 입력에 대한 응답을 시간 영역과 주파수 영역 두 방식으로 계산합니다.",
+      "감쇠 계수와 속도·노면 등급을 훑는 매개변수 스윕."
+    ],
+    "results": [
+      "고유진동수 차체 1.13 Hz, 바퀴 9.41 Hz.",
+      "ISO 8608 B 등급 20 m/s 에서 차체 가속도 RMS 시간 시뮬레이션 0.647 vs 주파수 영역 0.648 m/s² (0.2 % 차이).",
+      "승차감 최적 감쇠(≈730)와 접지 최적 감쇠(≈2,600 N·s/m)가 달라 절충이 드러납니다."
+    ],
+    "repro": [
+      "git clone https://github.com/fieldonelab/vehicle-dynamics-examples && cd vehicle-dynamics-examples",
+      "python3 -m venv .venv && . .venv/bin/activate && pip install -e \".[dev]\"",
+      "pytest -q                        # 해석해로 검증 (12개)",
+      "python scripts/make_figures.py   # figures/*.png 다시 만들기"
     ]
   },
   {
@@ -234,6 +292,22 @@
         "모델",
         "Ollama·가짜"
       ]
+    ],
+    "problem": "로컬 LLM 에 업무 글을 보내기 전에 한국어 개인정보를 가리고, 답변을 받은 뒤 표지를 원문으로 되돌리는 흐름을 의존 라이브러리 없이 보여 줍니다.",
+    "method": [
+      "찾기: 주민번호·사업자번호·카드번호는 검증식으로, 전화·이메일은 형식으로, 계좌·이름은 앞뒤 맥락으로 찾습니다.",
+      "가리기: 같은 값의 다른 표기는 같은 표지([이름_1])로 바꾸고, 보내기 전 원문이 남았는지 확인합니다.",
+      "되돌리기: PC 안의 매핑으로만 표지를 원문으로 바꿉니다. Ollama 없이 가짜 모델로도 전체 흐름이 돕니다."
+    ],
+    "results": [
+      "날짜·금액·IP·버전은 그대로 두고 개인정보만 표지로 바뀝니다(그림).",
+      "오탐 방지 시험과 합쳐 시험 78개가 통과합니다. 모든 번호는 검증식만 맞춘 가짜 값입니다."
+    ],
+    "repro": [
+      "git clone https://github.com/fieldonelab/local-llm-redaction-demo && cd local-llm-redaction-demo",
+      "python3 -m venv .venv && . .venv/bin/activate && pip install -e \".[dev]\"",
+      "pytest -q",
+      "python examples/demo_fake_model.py   # Ollama 없이 전체 흐름"
     ]
   },
   {
@@ -275,6 +349,22 @@
         "세법 수치",
         "없음"
       ]
+    ],
+    "problem": "사업자 일에서 자주 부딪히는 작은 계산(사업자번호 확인, 신고 기한이 휴일일 때의 이월, 금액 한글 표기)을 믿을 수 있는 출처와 함께 제공합니다.",
+    "method": [
+      "표준 라이브러리만으로 구현했고, 공휴일은 법령·공식 자료와 대조한 표를 쓰며 대체공휴일 규칙은 코드로 계산합니다.",
+      "신고 기한 이월은 국세기본법 제5조(기한의 특례) 규칙을 따릅니다. 세율·세목별 기한 같은 세법 수치는 넣지 않았습니다.",
+      "범위 밖 연도는 조용히 틀린 답 대신 오류를 냅니다."
+    ],
+    "results": [
+      "예: 2025-10-03 기한 → 개천절·추석 연휴·대체공휴일·한글날을 지나 2025-10-10(그림).",
+      "3,850,000원 → 삼백팔십오만 원 / 금 삼백팔십오만원정, 시험 52개 통과."
+    ],
+    "repro": [
+      "git clone https://github.com/fieldonelab/kr-smallbiz-utils && cd kr-smallbiz-utils",
+      "python3 -m venv .venv && . .venv/bin/activate && pip install -e \".[dev]\"",
+      "pytest -q",
+      "python examples/monthly_checklist.py"
     ]
   },
   {
@@ -329,6 +419,22 @@
         "외팔보 응력 오차",
         "−0.01 %"
       ]
+    ],
+    "problem": "해석 결과 파일(OpenFOAM·CalculiX)을 보고서에 바로 쓸 숫자·표·그림으로 바꾸는 반복 작업을 도구로 만든 예제입니다.",
+    "method": [
+      "OpenFOAM forceCoeffs.dat 에서 마지막 N 행 평균·표준편차·자기상관을 고려한 표준오차와 창 크기 민감도를 계산합니다.",
+      "CalculiX .frd 에서 폰미제스·주응력·트레스카, 구역별 최대·p99, 안전율 표를 만듭니다.",
+      "실제 OpenFOAM·CalculiX 출력과 보 이론으로 시험합니다."
+    ],
+    "results": [
+      "Ahmed body 출력에서 마지막 500회 Cd = 0.3059 ± 0.0066 (원 저장소 README 0.306 ± 0.007 과 일치).",
+      "외팔보 시험: σxx 29.996 MPa(이론 30), 끝단 처짐 −0.7 %, 반력 합 99.99998 N(하중 100 N). pytest 30개."
+    ],
+    "repro": [
+      "git clone https://github.com/fieldonelab/analysis-postprocess-tools && cd analysis-postprocess-tools",
+      "python3 -m venv .venv && . .venv/bin/activate && pip install -e \".[dev]\"",
+      "pytest -q",
+      "sh examples/run_examples.sh   # 시험 자료로 전체 흐름"
     ]
   }
 ]

@@ -23,6 +23,23 @@ eleventyComputed:
   {%- endfor %}
   </div>
   <p class="credit">{{ w.imageCredit }}</p>
+  {%- if w.problem %}
+  <h2 class="sec">문제</h2>
+  <p class="prose">{{ w.problem }}</p>
+  {%- endif %}
+  {%- if w.method %}
+  <h2 class="sec">방법</h2>
+  <ul class="prose bullets">{% for t in w.method %}<li>{{ t }}</li>{% endfor %}</ul>
+  {%- endif %}
+  {%- if w.results %}
+  <h2 class="sec">결과</h2>
+  <ul class="prose bullets">{% for t in w.results %}<li>{{ t }}</li>{% endfor %}</ul>
+  {%- endif %}
+  {%- if w.repro and w.repro.length %}
+  <h2 class="sec">재현 명령</h2>
+  <pre class="repro mono"><code>{% for c in w.repro %}{{ c }}
+{% endfor %}</code></pre>
+  {%- endif %}
   <h2 class="sec">한계</h2>
   <p class="limits">{{ w.limits }}</p>
   <h2 class="sec">기술</h2>

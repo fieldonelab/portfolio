@@ -80,3 +80,7 @@ figcaption .mono{color:var(--fol-color-text-subtle);font-size:var(--fol-text-2xs
   .top nav{gap:var(--fol-space-4)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.prose{max-width:var(--fol-measure);margin:0}
+.bullets{padding-left:1.2em}
+.bullets li{margin-bottom:var(--fol-space-3)}
+.repro{max-width:var(--fol-measure);overflow-x:auto;padding:var(--fol-space-4);background:var(--fol-color-surface,#f4f5f7);border:var(--fol-border-width) solid var(--fol-color-border);border-radius:6px;font-size:var(--fol-text-sm,.875rem);line-height:1.6;margin:0}
