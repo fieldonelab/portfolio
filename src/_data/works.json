@@ -209,11 +209,11 @@
   },
   {
     "slug": "quarter-car-vehicle-dynamics",
-    "title": "1/4 차량 동역학 예제",
+    "title": "차량 동역학 예제: 1/4 차량·자전거 모델",
     "field": "공학 해석",
-    "kind": "동역학 · 승차감·접지",
-    "summary": "교과서 수준의 2자유도 quarter-car 모델을 Python 으로 푼 예제. 계단·정현·ISO 8608 노면에 대한 차체 가속도 RMS 와 타이어 접지 변동을 계산하고, 감쇠·스프링 스윕 그림과 노트북을 담았습니다. 닫힌 식 고유진동수와 주파수 영역 RMS 로 검증합니다.",
-    "limits": "1/4 차량이라 피치·롤이 없고 선형 스프링·댐퍼만 다룹니다. 승차감 지표에 ISO 2631-1 주파수 가중을 적용하지 않았고, 매개변수는 일반 승용차 규모의 대표값이지 특정 차량이 아닙니다.",
+    "kind": "동역학 · 승차감·접지·조향 응답",
+    "summary": "교과서 수준의 차량 동역학 모델 두 가지를 Python 으로 푼 예제. 2자유도 1/4 차량 모델은 노면(계단·정현·ISO 8608)에 대한 차체 가속도 RMS 와 접지 변동을, 2자유도 자전거 모델은 조향 계단 응답·언더/오버스티어 구배·안정성(임계속도)을 계산합니다. 모두 닫힌 식과 고유값으로 검증합니다.",
+    "limits": "1/4 차량은 피치·롤이 없고 자전거 모델은 선형 타이어(포화 없음)·소각·일정 속도·롤 없음입니다. 승차감 지표에 ISO 2631-1 주파수 가중을 적용하지 않았고, 매개변수는 일반 승용차 규모의 대표값이지 특정 차량이 아닙니다.",
     "tech": [
       "Python",
       "NumPy",
@@ -252,6 +252,22 @@
         "source": "figures/05_parameter_sweep.png",
         "width": 1300,
         "height": 494
+      },
+      {
+        "src": "bike-steer-response.png",
+        "alt": "자전거 모델의 조향 계단 응답과 정상 상태 요 이득",
+        "caption": "자전거 모델: 조향 응답과 요 이득",
+        "source": "figures/07_bicycle_steer_response.png",
+        "width": 1560,
+        "height": 468
+      },
+      {
+        "src": "bike-stability.png",
+        "alt": "속도에 따른 극점 이동과 요 각속도 주파수 응답",
+        "caption": "자전거 모델: 극점·주파수 응답",
+        "source": "figures/08_bicycle_stability.png",
+        "width": 1300,
+        "height": 494
       }
     ],
     "status": "공개",
@@ -261,34 +277,36 @@
         "1.13 Hz"
       ],
       [
-        "바퀴 고유진동수",
-        "9.41 Hz"
+        "오버스티어 임계속도",
+        "26 m/s"
       ],
       [
-        "해석해 시험",
-        "12건"
+        "시험",
+        "28건"
       ]
     ],
-    "problem": "차량의 승차감과 타이어 접지를 한 모델로 보면 서스펜션 감쇠를 어디에 맞춰도 한쪽이 나빠지는 절충이 있는지 확인하는 예제입니다.",
+    "problem": "차량의 승차감·접지(수직)와 조향 응답·안정성(횡·요)을 교과서식 선형 모델로 각각 계산하고, 서스펜션 감쇠의 절충과 언더/오버스티어에서의 안정성 차이를 확인하는 예제입니다.",
     "method": [
       "교과서의 2자유도 1/4 차량 모델(차체·바퀴 질량, 스프링·댐퍼·타이어 강성)을 numpy·scipy 로 구현했습니다.",
       "계단·정현·ISO 8608 합성 노면 입력에 대한 응답을 시간 영역과 주파수 영역 두 방식으로 계산합니다.",
-      "감쇠 계수와 속도·노면 등급을 훑는 매개변수 스윕."
+      "감쇠 계수와 속도·노면 등급을 훑는 매개변수 스윕.",
+      "자전거 모델은 상태 [미끄럼각, 요 각속도], 입력 앞바퀴 조향각으로 두고, 정상 상태 요 이득 r/δ = V/(L+KV²)·언더스티어 구배 K·특성 속도/임계속도를 닫힌 식과 상태공간 고유값으로 대조합니다."
     ],
     "results": [
       "고유진동수 차체 1.13 Hz, 바퀴 9.41 Hz.",
       "ISO 8608 B 등급 20 m/s 에서 차체 가속도 RMS 시간 시뮬레이션 0.647 vs 주파수 영역 0.648 m/s² (0.2 % 차이).",
-      "승차감 최적 감쇠(≈730)와 접지 최적 감쇠(≈2,600 N·s/m)가 달라 절충이 드러납니다."
+      "승차감 최적 감쇠(≈730)와 접지 최적 감쇠(≈2,600 N·s/m)가 달라 절충이 드러납니다.",
+      "자전거 모델 기본값은 언더스티어(K = 1.8 deg/g, 특성 속도 약 29 m/s)이고 전 속도에서 안정합니다. 뒤 차축 강성을 낮춘 오버스티어 예(K = −2.3 deg/g)는 약 26 m/s 에서 정상 상태가 발산합니다."
     ],
     "repro": [
       "git clone https://github.com/fieldonelab/vehicle-dynamics-examples && cd vehicle-dynamics-examples",
       "python3 -m venv .venv && . .venv/bin/activate && pip install -e \".[dev]\"",
-      "pytest -q                        # 해석해로 검증 (12개)",
-      "python scripts/make_figures.py   # figures/*.png 다시 만들기"
+      "pytest -q                        # 해석해로 검증 28개",
+      "python scripts/make_figures.py && python scripts/make_bicycle_figures.py   # figures/*.png"
     ],
     "updated": "2026-12-29",
     "reproNeeds": "Python 3.10 이상(numpy·scipy·matplotlib 은 설치 명령이 함께 받습니다).",
-    "reproExpect": "시험이 모두 통과하고 figures/ 에 그림이 다시 만들어집니다. 고유진동수는 차체 1.13 Hz·바퀴 9.41 Hz 로 출력됩니다."
+    "reproExpect": "시험이 모두 통과하고 figures/ 에 그림이 다시 만들어집니다. 1/4 차량 고유진동수는 차체 1.13 Hz·바퀴 9.41 Hz, 자전거 모델 오버스티어 임계속도는 약 26 m/s 입니다."
   },
   {
     "slug": "local-llm-redaction-demo",
@@ -423,7 +441,7 @@
     "title": "해석 결과 후처리 도구",
     "field": "공학 해석",
     "kind": "후처리 · 보고서 자동화",
-    "summary": "OpenFOAM 힘 계수 이력의 수렴·평균과 CalculiX 결과의 응력 추출·구역별 안전율 표, 보고서용 그림을 한 번에 만드는 Python 도구. 공개 예제(simulation-cases)의 실제 출력에서 Cd 0.3059 ± 0.0066을 다시 얻고, 외팔보 해석은 보 이론과 맞춰 검증했습니다.",
+    "summary": "OpenFOAM 힘 계수 이력의 수렴·평균과 CalculiX 결과의 응력 추출·구역별 안전율 표, 보고서용 그림을 한 번에 만드는 Python 도구. 솔버 형식과 무관하게 열 이름이 있는 해석 결과 CSV(설계 스윕 등)를 통계 표·한계 판정·그림으로 바꾸는 `apost csv` 도 있습니다. 공개 예제(simulation-cases)의 실제 출력에서 Cd 0.3059 ± 0.0066을 다시 얻고, 외팔보 해석은 보 이론과 맞춰 검증했습니다.",
     "limits": "수렴 판정은 창 설정에 민감해 창 크기 민감도 그림과 함께 봐야 합니다. 안전율은 폰미제스 정적 항복 기준만이고 허용응력은 사용자가 정합니다. 절점 응력은 외삽값이라 구속·하중 부근에서 과장될 수 있고, 다른 OpenFOAM 버전·요소 형식은 시험하지 않았습니다.",
     "tech": [
       "Python",
@@ -463,13 +481,21 @@
         "source": "figures/safety_factor.png",
         "width": 910,
         "height": 468
+      },
+      {
+        "src": "apost-csv-report.png",
+        "alt": "가짜 두께 스윕 CSV 의 열별 그래프와 한계선",
+        "caption": "CSV → 보고서 그림(합성 자료)",
+        "source": "figures/csv_columns_fake_sweep.png",
+        "width": 975,
+        "height": 936
       }
     ],
     "status": "공개",
     "metrics": [
       [
         "시험",
-        "30건"
+        "33건"
       ],
       [
         "Cd(마지막 500회)",
@@ -484,17 +510,18 @@
     "method": [
       "OpenFOAM forceCoeffs.dat 에서 마지막 N 행 평균·표준편차·자기상관을 고려한 표준오차와 창 크기 민감도를 계산합니다.",
       "CalculiX .frd 에서 폰미제스·주응력·트레스카, 구역별 최대·p99, 안전율 표를 만듭니다.",
-      "실제 OpenFOAM·CalculiX 출력과 보 이론으로 시험합니다."
+      "실제 OpenFOAM·CalculiX 출력과 보 이론으로 시험합니다.",
+      "일반 CSV 는 열별 최소·최대·평균·p95·최대일 때 x 와 한계값 판정(여유)을 표·그림·summary_csv.md 로 만듭니다. 예제 자료는 합성(가짜) 스윕입니다."
     ],
     "results": [
       "Ahmed body 출력에서 마지막 500회 Cd = 0.3059 ± 0.0066 (원 저장소 README 0.306 ± 0.007 과 일치).",
-      "외팔보 시험: σxx 29.996 MPa(이론 30), 끝단 처짐 −0.7 %, 반력 합 99.99998 N(하중 100 N). pytest 30개."
+      "외팔보 시험: σxx 29.996 MPa(이론 30), 끝단 처짐 −0.7 %, 반력 합 99.99998 N(하중 100 N). pytest 33개."
     ],
     "repro": [
       "git clone https://github.com/fieldonelab/analysis-postprocess-tools && cd analysis-postprocess-tools",
       "python3 -m venv .venv && . .venv/bin/activate && pip install -e \".[dev]\"",
       "pytest -q",
-      "sh examples/run_examples.sh   # 시험 자료로 전체 흐름"
+      "sh examples/run_examples.sh   # 시험 자료로 전체 흐름(합성 CSV 예 포함)"
     ],
     "updated": "2026-12-29",
     "readmeSkip": [
@@ -663,11 +690,11 @@
   },
   {
     "slug": "fem-verification-notes",
-    "title": "CalculiX 해석 검증 노트: 외팔보·구멍 뚫린 판",
+    "title": "CalculiX 해석 검증 노트와 보 진동(모달) 예제",
     "field": "공학 해석",
     "kind": "FEM · 해석해 대비 검증",
-    "summary": "오픈소스 해석기 CalculiX 를 보 이론(외팔보)과 Kirsch 해(구멍 뚫린 판)에 맞춰 보고, 요소 종류와 격자 밀도에 따라 어디까지 믿을 수 있는지 정리한 검증 노트. 해석기를 설치해 돌리는 CI 포함.",
-    "limits": "한 가지 재료·두 가지 단순 형상의 결과이며 다른 형상·요소의 정확도를 보증하지 않습니다. 유한 폭 기준값은 문헌의 맞춤식이고 계수를 원문과 대조하지 못했습니다. 응력은 절점 값(외삽·평균)이며 비선형은 다루지 않습니다.",
+    "summary": "오픈소스 해석기 CalculiX 를 보 이론(외팔보)과 Kirsch 해(구멍 뚫린 판)에 맞춰 보고, 요소 종류와 격자 밀도에 따라 어디까지 믿을 수 있는지 정리한 검증 노트. 해석기를 설치해 돌리는 CI 포함. 해석기 없이 numpy 만으로 보의 고유진동수·모드를 풀어 해석해와 비교하는 모달 해석 예제도 담았습니다.",
+    "limits": "한 가지 재료·두 가지 단순 형상의 결과이며 다른 형상·요소의 정확도를 보증하지 않습니다. 유한 폭 기준값은 문헌의 맞춤식이고 계수를 원문과 대조하지 못했습니다. 응력은 절점 값(외삽·평균)이며 비선형은 다루지 않습니다. 모달 예제는 Euler–Bernoulli 1차원 보·감쇠 없음(응답 그림의 감쇠비는 가정)이며 실험 모달 시험과 비교하지 않았습니다.",
     "tech": [
       "CalculiX",
       "gmsh",
@@ -707,6 +734,14 @@
         "source": "figures/02_plate_peak.png",
         "width": 975,
         "height": 494
+      },
+      {
+        "src": "fem-modal-beam.png",
+        "alt": "외팔보 모드 형상, 요소 수에 따른 고유진동수 오차, 끝단 주파수 응답",
+        "caption": "보 진동(모달): 모드·수렴·주파수 응답",
+        "source": "figures/05_modal_beam.png",
+        "width": 1690,
+        "height": 481
       }
     ],
     "status": "공개",
@@ -721,29 +756,30 @@
       ],
       [
         "시험",
-        "15개"
+        "27개"
       ]
     ],
     "problem": "해석 결과를 쓰려면 그 설정(요소 종류·격자)이 이 문제에서 믿을 만한지 먼저 해석해로 확인해야 합니다. 그 확인 절차를 되풀이 가능한 스크립트와 기록으로 남겼습니다.",
     "method": [
       "외팔보는 4가지 육면체 요소(C3D8·C3D8R·C3D20·C3D20R)를 높이 방향 요소 1~8개로 풀어 티모셴코 처짐·보 이론 응력과 비교합니다.",
       "구멍 뚫린 판은 gmsh 로 1/4 모델 격자를 만들고 구멍 호 요소 2~32개로 풀어 Kirsch 곡선·유한 폭 최대 응력과 비교합니다.",
-      "입력 생성·ccx 실행·결과 읽기·시험이 모두 코드이며 CI 가 해석기를 설치해 실제로 다시 풉니다."
+      "입력 생성·ccx 실행·결과 읽기·시험이 모두 코드이며 CI 가 해석기를 설치해 실제로 다시 풉니다.",
+      "모달 예제: Euler–Bernoulli 보를 에르미트 3차 요소(일관 질량)로 풀어 외팔·단순지지·자유-자유 고유진동수를 해석해(특성 방정식 근)와 비교합니다."
     ],
     "results": [
       "1차 육면체는 전단 잠김으로 요소 2개에서 처짐 −13 %, 감차적분 1차 요소는 반대로 +31 %(요소 1개는 불안정). 2차 요소는 요소 1개로도 윗면 응력이 0.1 % 이내로 맞고 처짐은 −0.7 % 로 수렴합니다.",
-      "구멍 판 최대 응력은 모든 격자에서 기준 300.2 MPa 의 1.4 % 이내이지만 단조 수렴하지는 않으며, 구멍에서 2~8 반지름 구간은 Kirsch 와 0.2 % 이내로 일치합니다."
+      "구멍 판 최대 응력은 모든 격자에서 기준 300.2 MPa 의 1.4 % 이내이지만 단조 수렴하지는 않으며, 구멍에서 2~8 반지름 구간은 Kirsch 와 0.2 % 이내로 일치합니다.",
+      "모달 예제는 20개 요소에서 앞 3개 고유진동수가 해석해와 0.01 % 이내이고, 요소 수를 두 배로 하면 오차가 약 1/16 로 줄며 해석해보다 위에서 접근합니다."
     ],
     "repro": [
       "git clone https://github.com/fieldonelab/fem-verification-notes && cd fem-verification-notes",
       "python3 -m venv .venv && . .venv/bin/activate && pip install -e \".[dev]\"",
-      "pytest -q                  # ccx 가 있으면 일부를 실제로 다시 풂",
-      "python scripts/run_all.py  # 해석 전부 + 결과 json + 그림"
+      "pytest -q                  # 27개. ccx 가 있으면 일부를 실제로 다시 풂",
+      "python scripts/run_all.py  # 해석 전부 + 결과 json + 그림",
+      "python scripts/make_modal_figures.py   # 모달 예제 그림(해석기 불필요)"
     ],
     "updated": "2026-12-29",
-    "readmeSkip": [
-      "시험"
-    ],
+    "readmeSkip": [],
     "reproNeeds": "Python 3.10 이상. CalculiX(ccx)가 있으면 일부 시험이 실제로 다시 풀고, 없으면 그 시험은 건너뜁니다.",
     "reproExpect": "시험이 통과하고, 전체 해석 결과 json·그림이 만들어집니다. 수치는 저장소 README 표와 비교하세요."
   },
