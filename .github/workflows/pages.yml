@@ -20,6 +20,8 @@ jobs:
       - run: npm run build
         env:
           PATH_PREFIX: ${{ vars.PATH_PREFIX || '/' }}
+      - name: 카드·상세 페이지가 저장소와 맞는지 점검(링크 200·그림 해시·README 수치)
+        run: npm run check:links
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
