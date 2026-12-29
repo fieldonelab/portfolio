@@ -23,13 +23,17 @@
         "src": "ahmed_streamlines.png",
         "alt": "Ahmed body 주변 유선",
         "caption": "주변 유선",
-        "source": "ahmed-body/results/ahmed_streamlines.png"
+        "source": "ahmed-body/results/ahmed_streamlines.png",
+        "width": 1600,
+        "height": 900
       },
       {
         "src": "ahmed_surface_pressure.png",
         "alt": "Ahmed body 표면 압력 분포",
         "caption": "표면 압력",
-        "source": "ahmed-body/results/ahmed_surface_pressure.png"
+        "source": "ahmed-body/results/ahmed_surface_pressure.png",
+        "width": 1600,
+        "height": 900
       }
     ],
     "status": "공개",
@@ -62,7 +66,9 @@
       "cd simulation-cases/ahmed-body",
       "./run.sh   # Docker 필요: 격자 → OpenFOAM → 그림"
     ],
-    "updated": "2026-12-29"
+    "updated": "2026-12-29",
+    "reproNeeds": "Docker. 가장 거친 격자 단계도 격자 생성과 계산에 수 분 이상 걸립니다(저장소 표: 6.5분); 세밀한 단계는 더 오래 걸립니다.",
+    "reproExpect": "results/ 에 유선·표면 압력 그림이 만들어집니다. 결과 수치는 저장소 README 의 격자별 표와 비교하세요(다른 컴퓨터에서는 끝자리가 달라질 수 있습니다)."
   },
   {
     "slug": "l-bracket-fea",
@@ -88,13 +94,17 @@
         "src": "bracket_vonmises.png",
         "alt": "L형 브래킷 폰미제스 응력",
         "caption": "폰미제스 응력",
-        "source": "l-bracket/results/bracket_vonmises.png"
+        "source": "l-bracket/results/bracket_vonmises.png",
+        "width": 1600,
+        "height": 1200
       },
       {
         "src": "bracket_displacement.png",
         "alt": "L형 브래킷 변위",
         "caption": "변위",
-        "source": "l-bracket/results/bracket_displacement.png"
+        "source": "l-bracket/results/bracket_displacement.png",
+        "width": 1600,
+        "height": 1200
       }
     ],
     "status": "공개",
@@ -127,7 +137,9 @@
       "cd simulation-cases/l-bracket",
       "./run.sh   # Docker 필요: 형상·격자 → CalculiX → results/*.png"
     ],
-    "updated": "2026-12-29"
+    "updated": "2026-12-29",
+    "reproNeeds": "Docker.",
+    "reproExpect": "results/ 에 변위·폰미제스 응력 그림이 만들어집니다. 최대 변위는 저장소 README 의 값(0.344 mm)과 비교하세요."
   },
   {
     "slug": "ledger-showcase",
@@ -153,13 +165,17 @@
         "src": "ledger-today.jpg",
         "alt": "오늘 할 일 화면",
         "caption": "오늘 할 일(PC)",
-        "source": "screens/today.jpg"
+        "source": "screens/today.jpg",
+        "width": 1200,
+        "height": 1000
       },
       {
         "src": "ledger-today-phone.jpg",
         "alt": "휴대폰 폭의 오늘 할 일 화면",
         "caption": "휴대폰 폭",
-        "source": "screens/today-phone.jpg"
+        "source": "screens/today-phone.jpg",
+        "width": 390,
+        "height": 844
       }
     ],
     "status": "소개",
@@ -188,7 +204,8 @@
       "이 저장소에는 소개만 있고 소스 코드는 공개하지 않습니다."
     ],
     "repro": [],
-    "updated": "2026-12-29"
+    "updated": "2026-12-29",
+    "reproNote": "소스 코드를 공개하지 않아 직접 재현할 수는 없습니다. 화면 사진과 기능 소개는 저장소 README 에서 볼 수 있습니다."
   },
   {
     "slug": "quarter-car-vehicle-dynamics",
@@ -216,19 +233,25 @@
         "src": "qc-step-response.png",
         "alt": "계단 노면 응답(감쇠 3가지)",
         "caption": "계단 응답 — 감쇠에 따른 차이",
-        "source": "figures/02_step_response.png"
+        "source": "figures/02_step_response.png",
+        "width": 975,
+        "height": 806
       },
       {
         "src": "qc-frequency-response.png",
         "alt": "노면에서 차체·바퀴로의 주파수 응답",
         "caption": "주파수 응답",
-        "source": "figures/01_frequency_response.png"
+        "source": "figures/01_frequency_response.png",
+        "width": 1300,
+        "height": 468
       },
       {
         "src": "qc-parameter-sweep.png",
         "alt": "감쇠 스윕과 스프링·감쇠 지도",
         "caption": "감쇠 스윕: 승차감과 접지의 절충",
-        "source": "figures/05_parameter_sweep.png"
+        "source": "figures/05_parameter_sweep.png",
+        "width": 1300,
+        "height": 494
       }
     ],
     "status": "공개",
@@ -263,7 +286,9 @@
       "pytest -q                        # 해석해로 검증 (12개)",
       "python scripts/make_figures.py   # figures/*.png 다시 만들기"
     ],
-    "updated": "2026-12-29"
+    "updated": "2026-12-29",
+    "reproNeeds": "Python 3.10 이상(numpy·scipy·matplotlib 은 설치 명령이 함께 받습니다).",
+    "reproExpect": "시험이 모두 통과하고 figures/ 에 그림이 다시 만들어집니다. 고유진동수는 차체 1.13 Hz·바퀴 9.41 Hz 로 출력됩니다."
   },
   {
     "slug": "local-llm-redaction-demo",
@@ -288,7 +313,9 @@
       {
         "src": "redaction-flow.png",
         "alt": "원문과 가려진 글 비교",
-        "caption": "가림 처리 전·후 (모든 값은 가짜)"
+        "caption": "가림 처리 전·후 (모든 값은 가짜)",
+        "width": 1200,
+        "height": 675
       }
     ],
     "status": "공개",
@@ -325,7 +352,9 @@
     "updated": "2026-12-29",
     "readmeSkip": [
       "찾는 종류"
-    ]
+    ],
+    "reproNeeds": "Python 3.10 이상, 외부 라이브러리 없음. 모델(Ollama)은 필요 없습니다 — 예제는 가짜 모델로 전체 흐름을 보여 줍니다.",
+    "reproExpect": "시험이 통과하고 예제가 끝까지 실행됩니다. 어떤 값이 표지로 바뀌는지는 저장소 README 의 그림과 비교하세요."
   },
   {
     "slug": "kr-smallbiz-utils",
@@ -349,7 +378,9 @@
       {
         "src": "smallbiz-example.png",
         "alt": "예제 실행 결과",
-        "caption": "기한 이월·금액 한글 표기 예(모든 값은 예시)"
+        "caption": "기한 이월·금액 한글 표기 예(모든 값은 예시)",
+        "width": 1200,
+        "height": 675
       }
     ],
     "status": "공개",
@@ -383,7 +414,9 @@
       "pytest -q",
       "python examples/monthly_checklist.py"
     ],
-    "updated": "2026-12-29"
+    "updated": "2026-12-29",
+    "reproNeeds": "Python 3.10 이상, 외부 라이브러리 없음.",
+    "reproExpect": "시험이 통과하고, 예제가 예시 기한을 쉬는 날 규칙으로 미룬 날짜(예: 2025-10-03 → 2025-10-10)와 금액 한글 표기를 출력합니다."
   },
   {
     "slug": "analysis-postprocess-tools",
@@ -411,19 +444,25 @@
         "src": "apost-cd-history.png",
         "alt": "Ahmed body Cd 이력과 평균 창",
         "caption": "힘 계수 이력과 평균 창",
-        "source": "figures/Cd_history.png"
+        "source": "figures/Cd_history.png",
+        "width": 975,
+        "height": 494
       },
       {
         "src": "apost-stress-overview.png",
         "alt": "외팔보 폰미제스 응력 분포와 누적분포",
         "caption": "응력 분포(투영)와 누적분포",
-        "source": "figures/stress_overview.png"
+        "source": "figures/stress_overview.png",
+        "width": 1300,
+        "height": 494
       },
       {
         "src": "apost-safety-factor.png",
         "alt": "구역별 안전율 막대 그래프",
         "caption": "구역별 안전율(허용응력은 예시 가정)",
-        "source": "figures/safety_factor.png"
+        "source": "figures/safety_factor.png",
+        "width": 910,
+        "height": 468
       }
     ],
     "status": "공개",
@@ -460,7 +499,9 @@
     "updated": "2026-12-29",
     "readmeSkip": [
       "외팔보 응력 오차"
-    ]
+    ],
+    "reproNeeds": "Python 3.10 이상(numpy·matplotlib).",
+    "reproExpect": "시험이 통과하고, 예제 스크립트가 forceCoeffs 평균·응력 안전율 표·그림을 out/ 에 만듭니다(시험 자료의 Cd 마지막 500회 평균은 0.3059 ± 0.0066)."
   },
   {
     "slug": "pid-kalman-control-examples",
@@ -488,19 +529,25 @@
         "src": "ctrl-tuning-comparison.png",
         "alt": "튜닝 규칙별 출력과 제어 신호",
         "caption": "튜닝 규칙 비교",
-        "source": "figures/02_tuning_comparison.png"
+        "source": "figures/02_tuning_comparison.png",
+        "width": 1040,
+        "height": 806
       },
       {
         "src": "ctrl-anti-windup.png",
         "alt": "출력 한계에서 와인드업 방지 유무 비교",
         "caption": "와인드업 방지",
-        "source": "figures/03_anti_windup.png"
+        "source": "figures/03_anti_windup.png",
+        "width": 1040,
+        "height": 728
       },
       {
         "src": "ctrl-kalman-q-sweep.png",
         "alt": "공정 잡음 가정에 따른 추정 오차와 NIS",
         "caption": "칼만 필터 잡음 가정 훑기",
-        "source": "figures/06_kalman_q_sweep.png"
+        "source": "figures/06_kalman_q_sweep.png",
+        "width": 1300,
+        "height": 468
       }
     ],
     "status": "공개",
@@ -535,7 +582,9 @@
       "pytest -q                       # 23개",
       "python scripts/make_figures.py  # 그림·리포트 다시 만들기"
     ],
-    "updated": "2026-12-29"
+    "updated": "2026-12-29",
+    "reproNeeds": "Python 3.10 이상.",
+    "reproExpect": "시험이 통과하고 그림·리포트가 다시 만들어집니다."
   },
   {
     "slug": "invoice-csv-tidy",
@@ -561,13 +610,17 @@
         "src": "csvtidy-issues-found.png",
         "alt": "찾은 문제 종류별 건수",
         "caption": "점검 결과",
-        "source": "figures/01_issues_found.png"
+        "source": "figures/01_issues_found.png",
+        "width": 975,
+        "height": 468
       },
       {
         "src": "csvtidy-monthly.png",
         "alt": "월별·거래처별 합계 막대 그래프",
         "caption": "월별 합계",
-        "source": "figures/02_monthly_by_partner.png"
+        "source": "figures/02_monthly_by_partner.png",
+        "width": 975,
+        "height": 494
       }
     ],
     "status": "공개",
@@ -604,7 +657,9 @@
     "updated": "2026-12-29",
     "readmeSkip": [
       "의존 라이브러리"
-    ]
+    ],
+    "reproNeeds": "Python 3.10 이상, 외부 라이브러리 없음.",
+    "reproExpect": "정리된 clean.csv 와 오류 목록 issues.md 가 만들어지고, 가짜 자료 49행에 넣은 오류 8건이 모두 표시됩니다."
   },
   {
     "slug": "fem-verification-notes",
@@ -633,19 +688,25 @@
         "src": "fem-beam-convergence.png",
         "alt": "요소 종류별 외팔보 처짐·응력 오차",
         "caption": "외팔보: 요소 종류·격자별 오차",
-        "source": "figures/01_beam_convergence.png"
+        "source": "figures/01_beam_convergence.png",
+        "width": 1300,
+        "height": 494
       },
       {
         "src": "fem-plate-field.png",
         "alt": "구멍 뚫린 판 구멍 둘레 응력 분포",
         "caption": "구멍 둘레 응력",
-        "source": "figures/04_plate_field.png"
+        "source": "figures/04_plate_field.png",
+        "width": 806,
+        "height": 780
       },
       {
         "src": "fem-plate-peak.png",
         "alt": "격자별 구멍 가장자리 최대 응력과 기준값",
         "caption": "최대 응력 대 기준값",
-        "source": "figures/02_plate_peak.png"
+        "source": "figures/02_plate_peak.png",
+        "width": 975,
+        "height": 494
       }
     ],
     "status": "공개",
@@ -682,7 +743,9 @@
     "updated": "2026-12-29",
     "readmeSkip": [
       "시험"
-    ]
+    ],
+    "reproNeeds": "Python 3.10 이상. CalculiX(ccx)가 있으면 일부 시험이 실제로 다시 풀고, 없으면 그 시험은 건너뜁니다.",
+    "reproExpect": "시험이 통과하고, 전체 해석 결과 json·그림이 만들어집니다. 수치는 저장소 README 표와 비교하세요."
   },
   {
     "slug": "sensor-anomaly-examples",
@@ -710,19 +773,25 @@
         "src": "sensanom-auroc.png",
         "alt": "부품별 이상 탐지 AUROC",
         "caption": "부품·검출기별 AUROC",
-        "source": "figures/01_auroc_by_component.png"
+        "source": "figures/01_auroc_by_component.png",
+        "width": 1105,
+        "height": 507
       },
       {
         "src": "sensanom-detection.png",
         "alt": "열화 단계별 검출률",
         "caption": "열화 단계별 검출률",
-        "source": "figures/02_detection_by_severity.png"
+        "source": "figures/02_detection_by_severity.png",
+        "width": 1430,
+        "height": 442
       },
       {
         "src": "sensanom-cycle-curves.png",
         "alt": "냉각기·밸브 상태별 사이클 센서 곡선",
         "caption": "냉각기·밸브 상태별 센서 곡선",
-        "source": "figures/04_cycle_curves.png"
+        "source": "figures/04_cycle_curves.png",
+        "width": 1560,
+        "height": 468
       }
     ],
     "status": "공개",
@@ -756,6 +825,8 @@
       "pytest -q                  # 저장소의 특징표로 동작(내려받기 불필요)",
       "python scripts/run_eval.py"
     ],
-    "updated": "2026-12-29"
+    "updated": "2026-12-29",
+    "reproNeeds": "Python 3.10 이상. 특징표가 저장소에 들어 있어 따로 내려받지 않습니다.",
+    "reproExpect": "시험이 통과하고 평가 스크립트가 결과를 출력합니다. 구성요소별 AUROC 는 저장소 README 표와 비교하세요."
   }
 ]

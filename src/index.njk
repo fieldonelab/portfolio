@@ -10,11 +10,19 @@ layout: base.njk
 </section>
 <section class="wrap" id="works" aria-labelledby="works-h">
   <h2 id="works-h" class="sec">성과물 <span class="mono count">{{ works | length }}</span></h2>
+  {%- set fields = [] %}{% for w in works %}{% if w.field not in fields %}{% set fields = (fields.push(w.field), fields) %}{% endif %}{% endfor %}
+  <div class="filter" id="filter" role="group" aria-label="분야별로 걸러 보기" hidden>
+    <button type="button" data-field="전체" aria-pressed="true">전체 <span class="mono">{{ works | length }}</span></button>
+    {%- for f in fields %}
+    <button type="button" data-field="{{ f }}" aria-pressed="false">{{ f }} <span class="mono"></span></button>
+    {%- endfor %}
+  </div>
+  <p class="sr-only" id="filter-status" role="status" aria-live="polite"></p>
   <ul class="cards">
   {%- for w in works %}
-    <li class="card">
+    <li class="card" data-field="{{ w.field }}">
       <a class="card__img" href="{{ ('/works/' + w.slug + '/') | url }}" tabindex="-1" aria-hidden="true">
-        <img src="{{ ('/assets/img/' + w.image) | url }}" alt="" loading="{% if loop.first %}eager{% else %}lazy{% endif %}" width="800" height="450">
+        <img src="{{ ('/assets/img/thumb/' + (w.image | replace('.png','') | replace('.jpg','')) + '.webp') | url }}" alt="" {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async" width="720" height="405">
       </a>
       <div class="card__body">
         <p class="meta"><span class="tag">{{ w.field }}</span><span class="mono">{{ w.kind }}</span></p>
@@ -30,6 +38,7 @@ layout: base.njk
   {%- endfor %}
   </ul>
 </section>
+<script src="{{ '/assets/js/filter.js' | url }}" defer></script>
 <section class="wrap next" aria-labelledby="next-h">
   <h2 id="next-h" class="sec">이런 일을 맡습니다</h2>
   <p class="lead">위와 같은 결과물이 필요하면 범위를 보고 바로 견적을 드립니다. <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
