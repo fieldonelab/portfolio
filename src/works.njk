@@ -8,6 +8,7 @@ permalink: "works/{{ w.slug }}/index.html"
 eleventyComputed:
   pageTitle: "{{ w.title }}"
   pageDesc: "{{ w.summary }}"
+  pageImage: "{{ w.image }}"
 ---
 <article class="wrap detail">
   <p class="crumb"><a href="{{ '/' | url }}#works">← 성과물 목록</a></p>

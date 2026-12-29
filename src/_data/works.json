@@ -59,7 +59,8 @@
       "git clone https://github.com/fieldonelab/simulation-cases",
       "cd simulation-cases/ahmed-body",
       "./run.sh   # Docker 필요: 격자 → OpenFOAM → 그림"
-    ]
+    ],
+    "updated": "2026-12-29"
   },
   {
     "slug": "l-bracket-fea",
@@ -121,7 +122,8 @@
       "git clone https://github.com/fieldonelab/simulation-cases",
       "cd simulation-cases/l-bracket",
       "./run.sh   # Docker 필요: 형상·격자 → CalculiX → results/*.png"
-    ]
+    ],
+    "updated": "2026-12-29"
   },
   {
     "slug": "ledger-showcase",
@@ -179,7 +181,8 @@
       "오늘 할 일·확인하기·장부·거래처/견적/청구·파일 올리기 화면과 휴대폰 폭 화면(모두 시험용 자료로 촬영).",
       "이 저장소에는 소개만 있고 소스 코드는 공개하지 않습니다."
     ],
-    "repro": []
+    "repro": [],
+    "updated": "2026-12-29"
   },
   {
     "slug": "quarter-car-vehicle-dynamics",
@@ -250,7 +253,8 @@
       "python3 -m venv .venv && . .venv/bin/activate && pip install -e \".[dev]\"",
       "pytest -q                        # 해석해로 검증 (12개)",
       "python scripts/make_figures.py   # figures/*.png 다시 만들기"
-    ]
+    ],
+    "updated": "2026-12-29"
   },
   {
     "slug": "local-llm-redaction-demo",
@@ -308,7 +312,8 @@
       "python3 -m venv .venv && . .venv/bin/activate && pip install -e \".[dev]\"",
       "pytest -q",
       "python examples/demo_fake_model.py   # Ollama 없이 전체 흐름"
-    ]
+    ],
+    "updated": "2026-12-29"
   },
   {
     "slug": "kr-smallbiz-utils",
@@ -365,7 +370,8 @@
       "python3 -m venv .venv && . .venv/bin/activate && pip install -e \".[dev]\"",
       "pytest -q",
       "python examples/monthly_checklist.py"
-    ]
+    ],
+    "updated": "2026-12-29"
   },
   {
     "slug": "analysis-postprocess-tools",
@@ -435,6 +441,143 @@
       "python3 -m venv .venv && . .venv/bin/activate && pip install -e \".[dev]\"",
       "pytest -q",
       "sh examples/run_examples.sh   # 시험 자료로 전체 흐름"
-    ]
+    ],
+    "updated": "2026-12-29"
+  },
+  {
+    "slug": "pid-kalman-control-examples",
+    "title": "PID 제어·칼만 필터 시뮬레이션과 튜닝 리포트",
+    "field": "공학 해석",
+    "kind": "제어 · 상태 추정",
+    "summary": "같은 공정(1차+지연 시간)에 세 가지 PID 튜닝 규칙을 적용해 설정값·외란 응답을 비교하고, 칼만 필터의 잡음 가정에 따른 추정 오차를 훑는 Python 예제. 시험 23개와 CI 포함.",
+    "limits": "임의 단위의 선형 단일 입출력 예시 공정이며 실제 장비의 비선형·변동은 없습니다. 칼만 필터는 선형·가우시안 가정이고 안정 여유 분석은 다루지 않습니다.",
+    "tech": [
+      "Python",
+      "NumPy",
+      "SciPy",
+      "Matplotlib",
+      "pytest",
+      "GitHub Actions"
+    ],
+    "repo": "https://github.com/fieldonelab/control-estimation-examples",
+    "repoName": "fieldonelab/control-estimation-examples",
+    "image": "ctrl-tuning-comparison.png",
+    "imageAlt": "세 가지 PID 튜닝 규칙의 설정값 계단·외란 응답 비교 그래프",
+    "imageCredit": "그림: 필드원랩, CC BY 4.0",
+    "license": "코드 MIT · 그림·문서 CC BY 4.0",
+    "figures": [
+      {
+        "src": "ctrl-tuning-comparison.png",
+        "alt": "튜닝 규칙별 출력과 제어 신호",
+        "caption": "튜닝 규칙 비교"
+      },
+      {
+        "src": "ctrl-anti-windup.png",
+        "alt": "출력 한계에서 와인드업 방지 유무 비교",
+        "caption": "와인드업 방지"
+      },
+      {
+        "src": "ctrl-kalman-q-sweep.png",
+        "alt": "공정 잡음 가정에 따른 추정 오차와 NIS",
+        "caption": "칼만 필터 잡음 가정 훑기"
+      }
+    ],
+    "status": "공개",
+    "metrics": [
+      [
+        "시험",
+        "23개"
+      ],
+      [
+        "SIMC 오버슈트",
+        "4 %"
+      ],
+      [
+        "필터 오차",
+        "1.99 → 0.39"
+      ]
+    ],
+    "problem": "제어 루프를 손으로 맞추기 전에, 공정을 계단 응답에서 찾고 튜닝 규칙마다 어떤 절충(빠름·오버슈트·외란 강인성)이 생기는지 숫자로 보는 흐름을 보여 줍니다.",
+    "method": [
+      "계단 응답에서 1차+지연 시간 모델을 두 점으로 찾고(잡음 0.01 에서 τ 19.4, 참값 20), Ziegler–Nichols·Cohen–Coon·SIMC 규칙으로 이득을 계산합니다.",
+      "미분을 측정값에만 걸고 필터를 둔 이산 PID, 출력 한계와 역계산 와인드업 방지를 직접 구현했습니다.",
+      "등속 모델 칼만 필터를 만들고 정상 상태 공분산(리카티 해)과 NIS 로 일관성을 시험합니다."
+    ],
+    "results": [
+      "예시 공정에서 Ziegler–Nichols 오버슈트 65 %·정착 39.6, SIMC PI 는 오버슈트 4 %·정착 24.4 대신 외란 편차가 0.117 로 큽니다(절충).",
+      "출력 한계 ±1 에서 와인드업 방지가 없으면 오버슈트 24 %, 있으면 6 %.",
+      "칼만 필터로 위치 오차 RMS 가 1.99 에서 0.39 로 줄고, NIS 는 공정 잡음을 낮게 가정할 때만 경고합니다."
+    ],
+    "repro": [
+      "git clone https://github.com/fieldonelab/control-estimation-examples && cd control-estimation-examples",
+      "python3 -m venv .venv && . .venv/bin/activate && pip install -e \".[dev]\"",
+      "pytest -q                       # 23개",
+      "python scripts/make_figures.py  # 그림·리포트 다시 만들기"
+    ],
+    "updated": "2026-12-29"
+  },
+  {
+    "slug": "invoice-csv-tidy",
+    "title": "견적서·세금계산서 CSV 정리·점검 도구",
+    "field": "SW 개발",
+    "kind": "업무 자동화 · 데이터 정리",
+    "summary": "내려받은 견적서·세금계산서 CSV 의 머리글·날짜·금액·사업자번호를 정리하고 의심 행(합계·세액·중복 등)을 표시하며 월별·거래처별 합계를 내는 도구. 표준 라이브러리만 쓰고 시험용 가짜 자료로 시연합니다.",
+    "limits": "입력 자료 안의 일치 여부만 점검하며 세금계산서의 적법성이나 거래처의 실제 등록 여부는 알 수 없습니다. 세무·회계 자문이 아닙니다. 모든 예제 자료는 가짜입니다.",
+    "tech": [
+      "Python",
+      "표준 라이브러리",
+      "pytest",
+      "GitHub Actions"
+    ],
+    "repo": "https://github.com/fieldonelab/invoice-csv-tidy",
+    "repoName": "fieldonelab/invoice-csv-tidy",
+    "image": "csvtidy-issues-found.png",
+    "imageAlt": "가짜 자료 49행에서 찾은 문제 종류별 건수 그래프",
+    "imageCredit": "그림: 필드원랩, CC BY 4.0",
+    "license": "코드 MIT · 그림·문서 CC BY 4.0",
+    "figures": [
+      {
+        "src": "csvtidy-issues-found.png",
+        "alt": "찾은 문제 종류별 건수",
+        "caption": "점검 결과"
+      },
+      {
+        "src": "csvtidy-monthly.png",
+        "alt": "월별·거래처별 합계 막대 그래프",
+        "caption": "월별 합계"
+      }
+    ],
+    "status": "공개",
+    "metrics": [
+      [
+        "시험",
+        "36개"
+      ],
+      [
+        "주입 오류 검출",
+        "8/8"
+      ],
+      [
+        "의존 라이브러리",
+        "0"
+      ]
+    ],
+    "problem": "작은 사업장에서 엑셀로 내려받은 거래 목록은 날짜·금액 표기가 제각각이고 합계가 틀린 행이 섞여 있어, 정리와 확인에 시간이 듭니다. 이를 되풀이 가능한 도구로 만든 예제입니다.",
+    "method": [
+      "머리글 별칭, 날짜·금액·사업자번호 표기를 한 형식으로 정리하고 UTF-8·CP949 를 자동 판별합니다.",
+      "수량×단가, 세액, 합계의 내부 일치와 사업자번호 검증 숫자, 중복을 점검하되 원본은 고치지 않고 표시만 합니다.",
+      "일부러 오류를 넣은 가짜 자료와 정답 목록을 만들어 검출률을 시험합니다."
+    ],
+    "results": [
+      "49행 가짜 자료에 넣은 오류 8건을 해당 행·코드로 모두 찾았고, 오류가 없는 행에는 표시가 없었습니다.",
+      "정리 후 월별·거래처별 합계를 CSV 로 내고 행 합계와 일치하는지 시험합니다. 시험 36개 통과."
+    ],
+    "repro": [
+      "git clone https://github.com/fieldonelab/invoice-csv-tidy && cd invoice-csv-tidy",
+      "python3 -m venv .venv && . .venv/bin/activate && pip install -e \".[dev]\"",
+      "pytest -q",
+      "csvtidy tidy examples/invoices_dirty.csv -o clean.csv --issues issues.md"
+    ],
+    "updated": "2026-12-29"
   }
 ]
