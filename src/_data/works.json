@@ -579,5 +579,148 @@
       "csvtidy tidy examples/invoices_dirty.csv -o clean.csv --issues issues.md"
     ],
     "updated": "2026-12-29"
+  },
+  {
+    "slug": "fem-verification-notes",
+    "title": "CalculiX 해석 검증 노트: 외팔보·구멍 뚫린 판",
+    "field": "공학 해석",
+    "kind": "FEM · 해석해 대비 검증",
+    "summary": "오픈소스 해석기 CalculiX 를 보 이론(외팔보)과 Kirsch 해(구멍 뚫린 판)에 맞춰 보고, 요소 종류와 격자 밀도에 따라 어디까지 믿을 수 있는지 정리한 검증 노트. 해석기를 설치해 돌리는 CI 포함.",
+    "limits": "한 가지 재료·두 가지 단순 형상의 결과이며 다른 형상·요소의 정확도를 보증하지 않습니다. 유한 폭 기준값은 문헌의 맞춤식이고 계수를 원문과 대조하지 못했습니다. 응력은 절점 값(외삽·평균)이며 비선형은 다루지 않습니다.",
+    "tech": [
+      "CalculiX",
+      "gmsh",
+      "Python",
+      "NumPy",
+      "Matplotlib",
+      "pytest",
+      "GitHub Actions"
+    ],
+    "repo": "https://github.com/fieldonelab/fem-verification-notes",
+    "repoName": "fieldonelab/fem-verification-notes",
+    "image": "fem-beam-convergence.png",
+    "imageAlt": "요소 종류별 외팔보 처짐·응력 오차 수렴 그래프",
+    "imageCredit": "그림: 필드원랩, CC BY 4.0",
+    "license": "코드 MIT · 그림·문서 CC BY 4.0",
+    "figures": [
+      {
+        "src": "fem-beam-convergence.png",
+        "alt": "요소 종류별 외팔보 처짐·응력 오차",
+        "caption": "외팔보: 요소 종류·격자별 오차"
+      },
+      {
+        "src": "fem-plate-field.png",
+        "alt": "구멍 뚫린 판 구멍 둘레 응력 분포",
+        "caption": "구멍 둘레 응력"
+      },
+      {
+        "src": "fem-plate-peak.png",
+        "alt": "격자별 구멍 가장자리 최대 응력과 기준값",
+        "caption": "최대 응력 대 기준값"
+      }
+    ],
+    "status": "공개",
+    "metrics": [
+      [
+        "2차 요소 처짐",
+        "−0.7 %"
+      ],
+      [
+        "구멍 판 최대 응력",
+        "1.4 % 이내"
+      ],
+      [
+        "시험",
+        "15개"
+      ]
+    ],
+    "problem": "해석 결과를 쓰려면 그 설정(요소 종류·격자)이 이 문제에서 믿을 만한지 먼저 해석해로 확인해야 합니다. 그 확인 절차를 되풀이 가능한 스크립트와 기록으로 남겼습니다.",
+    "method": [
+      "외팔보는 4가지 육면체 요소(C3D8·C3D8R·C3D20·C3D20R)를 높이 방향 요소 1~8개로 풀어 티모셴코 처짐·보 이론 응력과 비교합니다.",
+      "구멍 뚫린 판은 gmsh 로 1/4 모델 격자를 만들고 구멍 호 요소 2~32개로 풀어 Kirsch 곡선·유한 폭 최대 응력과 비교합니다.",
+      "입력 생성·ccx 실행·결과 읽기·시험이 모두 코드이며 CI 가 해석기를 설치해 실제로 다시 풉니다."
+    ],
+    "results": [
+      "1차 육면체는 전단 잠김으로 요소 2개에서 처짐 −13 %, 감차적분 1차 요소는 반대로 +31 %(요소 1개는 불안정). 2차 요소는 요소 1개로도 윗면 응력이 0.1 % 이내로 맞고 처짐은 −0.7 % 로 수렴합니다.",
+      "구멍 판 최대 응력은 모든 격자에서 기준 300.2 MPa 의 1.4 % 이내이지만 단조 수렴하지는 않으며, 구멍에서 2~8 반지름 구간은 Kirsch 와 0.2 % 이내로 일치합니다."
+    ],
+    "repro": [
+      "git clone https://github.com/fieldonelab/fem-verification-notes && cd fem-verification-notes",
+      "python3 -m venv .venv && . .venv/bin/activate && pip install -e \".[dev]\"",
+      "pytest -q                  # ccx 가 있으면 일부를 실제로 다시 풂",
+      "python scripts/run_all.py  # 해석 전부 + 결과 json + 그림"
+    ],
+    "updated": "2026-12-29"
+  },
+  {
+    "slug": "sensor-anomaly-examples",
+    "title": "센서 시계열 이상 탐지: 유압 시험대 공개 자료",
+    "field": "AI 솔루션",
+    "kind": "이상 탐지 · 설비 상태 감시",
+    "summary": "공개 유압 시험대 자료(UCI, CC BY 4.0)로 정상 자료만 학습해 부품 열화를 찾는 비지도 이상 탐지를 비교한 예제. 냉각기는 AUROC 0.98 로 잘 찾지만 밸브는 찾지 못하는 한계까지 기록했습니다.",
+    "limits": "한 시험대·한 자료의 결과이며 다른 설비의 성능을 말하지 않습니다. 사이클 요약 통계 특징이라 밸브 지연처럼 시점 정보에 담긴 열화는 찾지 못했고, 분할 반복의 표준편차가 커 순위를 확정적으로 읽을 수 없습니다. 임계값은 운영용 경보 설계가 아닙니다.",
+    "tech": [
+      "Python",
+      "NumPy",
+      "scikit-learn",
+      "Matplotlib",
+      "pytest",
+      "GitHub Actions"
+    ],
+    "repo": "https://github.com/fieldonelab/sensor-anomaly-examples",
+    "repoName": "fieldonelab/sensor-anomaly-examples",
+    "image": "sensanom-auroc.png",
+    "imageAlt": "부품별 이상 탐지 AUROC 막대 그래프",
+    "imageCredit": "그림: 필드원랩, CC BY 4.0. 원자료: Helwig·Pignanelli·Schütze (ZeMA gGmbH), UCI, CC BY 4.0, DOI 10.24432/C5CW21",
+    "license": "코드 MIT · 그림·문서·파생 표 CC BY 4.0",
+    "figures": [
+      {
+        "src": "sensanom-auroc.png",
+        "alt": "부품별 이상 탐지 AUROC",
+        "caption": "부품·검출기별 AUROC"
+      },
+      {
+        "src": "sensanom-detection.png",
+        "alt": "열화 단계별 검출률",
+        "caption": "열화 단계별 검출률"
+      },
+      {
+        "src": "sensanom-cycle-curves.png",
+        "alt": "냉각기·밸브 상태별 사이클 센서 곡선",
+        "caption": "냉각기·밸브 상태별 센서 곡선"
+      }
+    ],
+    "status": "공개",
+    "metrics": [
+      [
+        "냉각기 AUROC",
+        "0.98"
+      ],
+      [
+        "밸브 AUROC",
+        "≈0.5"
+      ],
+      [
+        "시험",
+        "13개"
+      ]
+    ],
+    "problem": "설비 센서를 상시 감시하려면 고장 사례가 거의 없으므로 정상 자료만으로 이상을 찾아야 합니다. 어떤 열화가 단순한 통계 특징으로 잡히고 어떤 것이 안 잡히는지를 공개 자료로 확인합니다.",
+    "method": [
+      "사이클(60초)마다 센서 17종의 평균·표준편차·최솟값·최댓값(68개 특징)을 뽑습니다.",
+      "마할라노비스, PCA T²/SPE, 강건 z 를 NumPy 로 구현하고 Isolation Forest 와 비교합니다.",
+      "같은 조건의 사이클이 연달아 있어, 부품 상태 조합을 묶음째로 학습/시험에 나눠 20회 반복합니다."
+    ],
+    "results": [
+      "냉각기 열화는 AUROC 0.97~1.00, 펌프 누설 0.61~0.89, 어큐뮬레이터 0.57~0.76, 밸브는 우연 수준(0.38~0.54)입니다.",
+      "밸브 지연은 사이클 9.4초 부근 전이 시점이 늦어지는 국소 현상이라 요약 통계에 드러나지 않습니다. 학습에 없던 운전 상태의 정상 사이클을 13~23 % 이상으로 판정하는 오경보 문제도 확인했습니다."
+    ],
+    "repro": [
+      "git clone https://github.com/fieldonelab/sensor-anomaly-examples && cd sensor-anomaly-examples",
+      "python3 -m venv .venv && . .venv/bin/activate && pip install -e \".[dev]\"",
+      "pytest -q                  # 저장소의 특징표로 동작(내려받기 불필요)",
+      "python scripts/run_eval.py"
+    ],
+    "updated": "2026-12-29"
   }
 ]
