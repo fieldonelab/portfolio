@@ -35,6 +35,7 @@ const norm = (s) => s.replace(/\s+/g, "").replace(/[−–]/g, "-");
 
 if (!offline) {
   for (const w of works) {
+    if (w.private) continue; // 비공개 도구: 저장소 링크 없음
     const r = parseRepo(w.repo);
     if (!r) { fail(w.slug, `repo 주소 형식: ${w.repo}`); continue; }
     const page = await get(w.repo);
@@ -76,7 +77,8 @@ if (fs.existsSync("_site")) {
     const f = `_site/works/${w.slug}/index.html`;
     if (!fs.existsSync(f)) { fail(w.slug, `빌드 결과에 상세 페이지 없음: ${f}`); continue; }
     const html = fs.readFileSync(f, "utf8");
-    if (!html.includes(`href="${w.repo}"`)) fail(w.slug, "상세 페이지에 저장소 링크 없음");
+    if (w.private) { if (/github\.com\/fieldonelab\/fieldsim/i.test(html)) fail(w.slug, "비공개 도구의 저장소 주소가 페이지에 있음"); }
+    else if (!html.includes(`href="${w.repo}"`)) fail(w.slug, "상세 페이지에 저장소 링크 없음");
     if (!sm.includes(`/works/${w.slug}/`)) fail(w.slug, "sitemap.xml 에 없음");
     for (const x of w.figures || []) if (!fs.existsSync(`_site/assets/img/${x.src}`)) fail(w.slug, `빌드 결과에 그림 없음: ${x.src}`);
   }
@@ -84,7 +86,7 @@ if (fs.existsSync("_site")) {
   for (const w of works) if (!idx.includes(`/works/${w.slug}/`)) fail(w.slug, "목록 페이지에 카드 링크 없음");
 }
 
-const forbidden = [/larrykim/i];
+const forbidden = [/larrykim/i, /github\.com\/fieldonelab\/fieldsim/i];
 const texts = { "works.json": fs.readFileSync("src/_data/works.json", "utf8"), "site.json": JSON.stringify(site) };
 for (const [n, t] of Object.entries(texts)) for (const re of forbidden) if (re.test(t)) fail(n, `금지 문자열 ${re}`);
 
