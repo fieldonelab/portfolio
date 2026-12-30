@@ -32,7 +32,7 @@ layout: base.njk
         {%- for m in w.metrics %}<div><dt>{{ m[0] }}</dt><dd class="mono">{{ m[1] }}</dd></div>{% endfor -%}
         </dl>
         <ul class="tech" aria-label="기술">{% for t in w.tech %}<li class="mono">{{ t }}</li>{% endfor %}</ul>
-        <p class="card__foot"><span class="lic">{{ w.license }}</span> <a href="{{ w.repo }}">저장소 ↗</a></p>
+        <p class="card__foot"><span class="lic">{{ w.license }}</span>{% if not w.private %} <a href="{{ w.repo }}">저장소 ↗</a>{% endif %}</p>
       </div>
     </li>
   {%- endfor %}
