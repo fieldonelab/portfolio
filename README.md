@@ -2,6 +2,8 @@
 
 # 필드원랩 포트폴리오
 
+[저장소 구조도](docs/구조도.md)
+
 필드원랩(Field One Lab)이 GitHub에서 개발·공개하는 업무 성과물을 모아 보여 주는 사이트의 저장소입니다.
 
 - 사이트: https://portfolio.fieldonelab.com

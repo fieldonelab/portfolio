@@ -2,6 +2,8 @@
 
 # Field One Lab portfolio
 
+[Repository diagram](docs/구조도.md)
+
 This repository hosts the portfolio of projects that Field One Lab develops and publishes on GitHub.
 
 - **Website** — https://portfolio.fieldonelab.com
